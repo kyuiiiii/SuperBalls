@@ -1,85 +1,43 @@
-import React, { useEffect, useState } from "react";
-import HeroCard from "../components/HeroCard";
-import SearchBar from "../components/Searchbar";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import Slider from "react-slick";
-import axios from "axios";
+import React from "react";
+import { useNavigate } from "react-router-dom";
 
-interface HeroProps {
-  id: number;
-  name: string;
-  images: {
-    xs: string;
-    sm: string;
-    md: string;
-    lg: string;
-    _id: string;
-  };
-}
+import attrapeBalls from "../assets/attrapeballsbis.png";
+import bizarreBall from "../assets/bizarreballbis.png";
+import flappyBall from "../assets/flappyballbis.png";
+import casseBricks from "../assets/cassebricksbis.png";
+
+const games = [
+  { id: 1, name: "Attrape Ball", image: attrapeBalls },
+  { id: 2, name: "Bizarre Ball", image: bizarreBall },
+  { id: 3, name: "Flappy Ball", image: flappyBall },
+  { id: 4, name: "Casse Bricks", image: casseBricks },
+];
 
 const Dashboard: React.FC = () => {
-  const [hero, setHero] = useState<HeroProps[]>([]);
-  const [searchTerm, setSearchTerm] = useState<string>("");
-
-  useEffect(() => {
-    const getHero = async () => {
-      try {
-        const res = await axios.get<HeroProps[]>("http://localhost:4001/heros");
-        setHero(res.data);
-      } catch (error) {
-        console.log(error);
-      }
-    };
-    getHero();
-  }, []);
-
-  const filteredHeroes = hero.filter((item) =>
-    item.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  const settings = {
-    dots: false,
-    infinite: false,
-    speed: 500,
-    slidesToShow: 4,
-    initialSlide: 0,
-    rows: 2,
-    slidersPerRow: 2,
-    slidesToScroll: 3,
-    responsive: [
-      { breakpoint: 1024, settings: { slidesToShow: 3, slidesToScroll: 3, infinite: true, dots: true } },
-      { breakpoint: 600, settings: { slidesToShow: 2, slidesToScroll: 2, initialSlide: 2 } },
-      { breakpoint: 480, settings: { slidesToShow: 1, slidesToScroll: 1 } },
-    ],
-  };
+  const navigate = useNavigate();
 
   return (
-    <div className="w-full min-h-screen flex justify-center items-center">
-      <div className="max-w-screen-2xl container mx-auto md:px-20 px-4">
+    <div className="min-h-screen flex flex-col items-center justify-center p-4">
+      <h1 className="text-3xl font-bold mb-8">Game Hub</h1>
 
-        <div className="mb-6">
-          <SearchBar
-            value={searchTerm}
-            onChange={setSearchTerm}
-            placeholder="Search heroes by name..."
-          />
-        </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-6xl">
+        {games.map((game) => (
+          <div
+            key={game.id}
+            className="bg-white shadow-lg rounded-lg flex flex-col items-center cursor-pointer hover:scale-105 transform transition"
+            onClick={() => navigate(`/jeu/${game.id}`)}
+          >
+            <img
+              src={game.image}
+              alt={game.name}
+              className="w-full h-56 object-cover rounded-t-lg"
+            />
 
-        <div>
-          {filteredHeroes.length > 0 ? (
-            <Slider {...settings}>
-              {filteredHeroes.map((item) => (
-                <HeroCard key={item.id} hero={item} />
-              ))}
-            </Slider>
-          ) : (
-            <div className="text-center p-10 text-gray-500">
-              Aucun héro trouvé
-            </div>
-          )}
-        </div>
-
+            <button className="w-full py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-b-lg">
+              {game.name}
+            </button>
+          </div>
+        ))}
       </div>
     </div>
   );

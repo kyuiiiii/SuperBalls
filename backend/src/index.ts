@@ -1,6 +1,5 @@
 import express, { Request, Response } from 'express';
 import dotenv from 'dotenv'; 
-import heroRoutes from './routes/hero.routes'; 
 import userRoutes from './routes/user.routes';
 import mongoose from "mongoose";
 import cors from "cors";
@@ -20,11 +19,10 @@ app.get('/', (req: Request, res: Response) => {
 });
 
 
-mongoose.connect("mongodb://localhost:27017/SuperHeros")
+mongoose.connect("mongodb://localhost:27017/SuperBalls")
 .then(() => console.log("Connected to MongoDB"))
 .catch(err => console.error("Connection error:", err));
 
-app.use('/heros', heroRoutes);
 app.use('/users', userRoutes);
 
 app.listen(PORT, () => {
